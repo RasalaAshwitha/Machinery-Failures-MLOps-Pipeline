@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Machinery Failure - Data Drift Monitoring</title>
+<style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; margin: 0; padding: 24px; color: #1e293b; }
+    .container { max-width: 900px; margin: 0 auto; }
+    .header { background: white; padding: 24px; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 24px; }
+    .badge { display: inline-block; padding: 6px 14px; border-radius: 16px; color: white; font-weight: bold; font-size: 14px; background: #ef4444; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px; }
+    .stat-card { background: #f1f5f9; padding: 12px; border-radius: 8px; text-align: center; }
+    .stat-num { font-size: 20px; font-weight: bold; color: #0f172a; }
+    .stat-label { font-size: 12px; color: #64748b; }
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <h1 style="margin: 0 0 6px 0; font-size: 24px;">Production Data Drift Report - Machinery</h1>
+                <div style="color: #64748b; font-size: 13px;">Analyzed at: 2026-11-28T06:27:17.240021+00:00</div>
+            </div>
+            <div class="badge">DRIFT DETECTED</div>
+        </div>
+        <div class="stats">
+            <div class="stat-card"><div class="stat-num">57020</div><div class="stat-label">Reference Samples</div></div>
+            <div class="stat-card"><div class="stat-num">200</div><div class="stat-label">Production Logs</div></div>
+            <div class="stat-card"><div class="stat-num">5 / 13</div><div class="stat-label">Drifted Features</div></div>
+            <div class="stat-card"><div class="stat-num">38.46%</div><div class="stat-label">Drift Share</div></div>
+        </div>
+    </div>
+    <h2 style="font-size: 18px; margin-bottom: 12px;">Feature Drift Tests (Kolmogorov-Smirnov)</h2>
+    
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">num__Installation_Year</strong>
+                <span style="background: #10b981; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">PASS</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.3045</b></div>
+                <div>KS-statistic: <b style="color: #0f172a;">0.0679</b></div>
+                <div>Ref mean: <b style="color: #0f172a;">-0.00 (±1.00)</b></div>
+                <div>Prod mean: <b style="color: #0f172a;">0.07 (±0.97)</b></div>
+            </div>
+        </div>
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">num__Operational_Hours</strong>
+                <span style="background: #10b981; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">PASS</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.0652</b></div>
+                <div>KS-statistic: <b style="color: #0f172a;">0.0919</b></div>
+                <div>Ref mean: <b style="color: #0f172a;">-0.00 (±1.00)</b></div>
+                <div>Prod mean: <b style="color: #0f172a;">0.12 (±1.00)</b></div>
+            </div>
+        </div>
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">num__Temperature_C</strong>
+                <span style="background: #ef4444; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">DRIFT</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.0000</b></div>
+                <div>KS-statistic: <b style="color: #0f172a;">0.5073</b></div>
+                <div>Ref mean: <b style="color: #0f172a;">-0.00 (±1.00)</b></div>
+                <div>Prod mean: <b style="color: #0f172a;">1.42 (±1.03)</b></div>
+            </div>
+        </div>
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">num__Vibration_mms</strong>
+                <span style="background: #ef4444; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">DRIFT</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.0000</b></div>
+                <div>KS-statistic: <b style="color: #0f172a;">0.5684</b></div>
+                <div>Ref mean: <b style="color: #0f172a;">0.00 (±1.00)</b></div>
+                <div>Prod mean: <b style="color: #0f172a;">1.56 (±0.98)</b></div>
+            </div>
+        </div>
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">num__Sound_dB</strong>
+                <span style="background: #ef4444; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">DRIFT</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.0000</b></div>
+                <div>KS-statistic: <b style="color: #0f172a;">0.3846</b></div>
+                <div>Ref mean: <b style="color: #0f172a;">-0.00 (±1.00)</b></div>
+                <div>Prod mean: <b style="color: #0f172a;">0.98 (±1.00)</b></div>
+            </div>
+        </div>
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">num__Oil_Level_pct</strong>
+                <span style="background: #ef4444; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">DRIFT</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.0000</b></div>
+                <div>KS-statistic: <b style="color: #0f172a;">0.3562</b></div>
+                <div>Ref mean: <b style="color: #0f172a;">0.00 (±1.00)</b></div>
+                <div>Prod mean: <b style="color: #0f172a;">-0.96 (±1.02)</b></div>
+            </div>
+        </div>
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">num__Coolant_Level_pct</strong>
+                <span style="background: #10b981; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">PASS</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.6729</b></div>
+                <div>KS-statistic: <b style="color: #0f172a;">0.0504</b></div>
+                <div>Ref mean: <b style="color: #0f172a;">-0.00 (±1.00)</b></div>
+                <div>Prod mean: <b style="color: #0f172a;">-0.03 (±1.02)</b></div>
+            </div>
+        </div>
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">num__Power_Consumption_kW</strong>
+                <span style="background: #10b981; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">PASS</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.0995</b></div>
+                <div>KS-statistic: <b style="color: #0f172a;">0.0860</b></div>
+                <div>Ref mean: <b style="color: #0f172a;">-0.00 (±1.00)</b></div>
+                <div>Prod mean: <b style="color: #0f172a;">0.07 (±1.03)</b></div>
+            </div>
+        </div>
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">num__Last_Maintenance_Days_Ago</strong>
+                <span style="background: #10b981; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">PASS</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.9326</b></div>
+                <div>KS-statistic: <b style="color: #0f172a;">0.0375</b></div>
+                <div>Ref mean: <b style="color: #0f172a;">0.00 (±1.00)</b></div>
+                <div>Prod mean: <b style="color: #0f172a;">0.02 (±1.01)</b></div>
+            </div>
+        </div>
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">num__Maintenance_History_Count</strong>
+                <span style="background: #10b981; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">PASS</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.8806</b></div>
+                <div>KS-statistic: <b style="color: #0f172a;">0.0408</b></div>
+                <div>Ref mean: <b style="color: #0f172a;">-0.00 (±1.00)</b></div>
+                <div>Prod mean: <b style="color: #0f172a;">-0.07 (±0.97)</b></div>
+            </div>
+        </div>
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">num__Failure_History_Count</strong>
+                <span style="background: #10b981; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">PASS</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.9989</b></div>
+                <div>KS-statistic: <b style="color: #0f172a;">0.0259</b></div>
+                <div>Ref mean: <b style="color: #0f172a;">0.00 (±1.00)</b></div>
+                <div>Prod mean: <b style="color: #0f172a;">-0.04 (±1.02)</b></div>
+            </div>
+        </div>
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">num__Error_Codes_Last_30_Days</strong>
+                <span style="background: #ef4444; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">DRIFT</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.0000</b></div>
+                <div>KS-statistic: <b style="color: #0f172a;">0.6644</b></div>
+                <div>Ref mean: <b style="color: #0f172a;">0.00 (±1.00)</b></div>
+                <div>Prod mean: <b style="color: #0f172a;">1.36 (±1.04)</b></div>
+            </div>
+        </div>
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">num__AI_Override_Events</strong>
+                <span style="background: #10b981; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">PASS</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.3383</b></div>
+                <div>KS-statistic: <b style="color: #0f172a;">0.0659</b></div>
+                <div>Ref mean: <b style="color: #0f172a;">0.00 (±1.00)</b></div>
+                <div>Prod mean: <b style="color: #0f172a;">0.15 (±1.15)</b></div>
+            </div>
+        </div>
+</div>
+</body>
+</html>

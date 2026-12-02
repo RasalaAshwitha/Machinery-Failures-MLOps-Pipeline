@@ -1,0 +1,142 @@
+{
+    "Logistic_Regression": {
+        "best_params": {
+            "C": 0.0745934328572655,
+            "solver": "lbfgs"
+        },
+        "model_size_mb": 0.0018758773803710938,
+        "training_time_seconds": 0.1099781000521034,
+        "prediction_time_ms": 0.4841419996228069,
+        "training_pr_auc_pct": 75.39281052958441,
+        "validation_pr_auc_pct": 75.22956086790872,
+        "pr_auc_gap_pct": 0.16324966167569244,
+        "search_time_seconds": 5.696929931640625,
+        "model_path": "models/Logistic_Regression.pkl",
+        "eligible": true,
+        "selection_cost": 1.0,
+        "status": "finalist_runner_up",
+        "finalist_rank": 2
+    },
+    "Decision_Tree": {
+        "best_params": {
+            "criterion": "log_loss",
+            "max_depth": 5,
+            "min_samples_split": 7,
+            "min_samples_leaf": 6,
+            "max_features": "sqrt"
+        },
+        "model_size_mb": 0.004311561584472656,
+        "training_time_seconds": 0.08310550008900464,
+        "prediction_time_ms": 0.5260990001261234,
+        "training_pr_auc_pct": 42.2115790367829,
+        "validation_pr_auc_pct": 40.129749704596456,
+        "pr_auc_gap_pct": 2.0818293321864445,
+        "search_time_seconds": 1.38474702835083,
+        "model_path": "models/Decision_Tree.pkl",
+        "eligible": true,
+        "status": "eligible_but_below_pr_auc_tolerance"
+    },
+    "Random_Forest": {
+        "best_params": {
+            "n_estimators": 150,
+            "max_depth": 10,
+            "min_samples_split": 6,
+            "min_samples_leaf": 5,
+            "max_features": null
+        },
+        "model_size_mb": 3.66951847076416,
+        "training_time_seconds": 37.13777699996717,
+        "prediction_time_ms": 4.7703379997983575,
+        "training_pr_auc_pct": 86.01754447744361,
+        "validation_pr_auc_pct": 73.47927213243736,
+        "pr_auc_gap_pct": 12.538272345006249,
+        "search_time_seconds": 82.46225571632385,
+        "model_path": "models/Random_Forest.pkl",
+        "eligible": false,
+        "status": "rejected_pr_auc_gap_>=10.0pp"
+    },
+    "Linear_SVM": {
+        "best_params": {
+            "C": 0.0019517224641449498,
+            "loss": "hinge"
+        },
+        "model_size_mb": 0.001735687255859375,
+        "training_time_seconds": 0.09459919994696975,
+        "prediction_time_ms": 0.47028300003148615,
+        "training_pr_auc_pct": 75.38023037830214,
+        "validation_pr_auc_pct": 75.2162778275082,
+        "pr_auc_gap_pct": 0.163952550793951,
+        "search_time_seconds": 1.3484795093536377,
+        "model_path": "models/Linear_SVM.pkl",
+        "eligible": true,
+        "selection_cost": 0.0,
+        "status": "champion",
+        "finalist_rank": 1
+    },
+    "Gaussian_Naive_Bayes": {
+        "best_params": {
+            "var_smoothing": 7.459343285726563e-11
+        },
+        "model_size_mb": 0.0023412704467773438,
+        "training_time_seconds": 0.02645079989451915,
+        "prediction_time_ms": 0.5200639995746315,
+        "training_pr_auc_pct": 64.4225693590492,
+        "validation_pr_auc_pct": 63.73939010537894,
+        "pr_auc_gap_pct": 0.6831792536702679,
+        "search_time_seconds": 1.1718111038208008,
+        "model_path": "models/Gaussian_Naive_Bayes.pkl",
+        "eligible": true,
+        "status": "eligible_but_below_pr_auc_tolerance"
+    },
+    "Gradient_Boosting": {
+        "best_params": {
+            "n_estimators": 240,
+            "learning_rate": 0.010685033500506827,
+            "max_depth": 5,
+            "min_samples_split": 13,
+            "min_samples_leaf": 2,
+            "subsample": 0.7136387385224853,
+            "max_features": "log2"
+        },
+        "model_size_mb": 0.8812341690063477,
+        "training_time_seconds": 14.558256799937226,
+        "prediction_time_ms": 2.871423000469804,
+        "training_pr_auc_pct": 79.88426231605473,
+        "validation_pr_auc_pct": 73.63734025065884,
+        "pr_auc_gap_pct": 6.246922065395893,
+        "search_time_seconds": 28.86052703857422,
+        "model_path": "models/Gradient_Boosting.pkl",
+        "eligible": true,
+        "status": "eligible_but_below_pr_auc_tolerance"
+    },
+    "champion": {
+        "model_name": "Linear_SVM",
+        "best_cv_pr_auc": 0.7521627782750819,
+        "display_name": "Linear SVM",
+        "criteria": {
+            "model_size_mb": 0.001735687255859375,
+            "training_time_seconds": 0.09459919994696975,
+            "prediction_time_ms": 0.47028300003148615,
+            "training_pr_auc_pct": 75.38023037830214,
+            "validation_pr_auc_pct": 75.2162778275082,
+            "pr_auc_gap_pct": 0.163952550793951
+        },
+        "explanation": "Linear SVM selected: passed gap rule (< 10.0 pp); 2 finalist(s) within 1.0 pp of best validation PR-AUC (75.23%); lowest weighted size/train-time/predict-time cost."
+    },
+    "champion_model_path": "models/model.pkl",
+    "selection_policy": {
+        "max_pr_auc_gap_pct (strictly below)": 10.0,
+        "tolerance_pct": 1.0,
+        "weights": {
+            "model_size_mb": 0.34,
+            "training_time_seconds": 0.33,
+            "prediction_time_ms": 0.33
+        },
+        "fallback_used": false,
+        "finalist_ranking": [
+            "Linear_SVM",
+            "Logistic_Regression"
+        ],
+        "selection_data": "training data only (CV validation); test set untouched"
+    }
+}

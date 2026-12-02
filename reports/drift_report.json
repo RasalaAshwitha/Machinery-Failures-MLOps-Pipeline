@@ -1,0 +1,155 @@
+{
+    "timestamp": "2026-11-28T06:27:17.240021+00:00",
+    "reference_samples": 57020,
+    "current_samples": 200,
+    "total_features": 13,
+    "drifted_features": 5,
+    "drift_share_pct": 38.46,
+    "dataset_drift_detected": true,
+    "dataset_drift_threshold_pct": 30.0,
+    "features": {
+        "num__Installation_Year": {
+            "drift_detected": false,
+            "p_value": 0.30445734794586876,
+            "ks_statistic": 0.06787793756576639,
+            "threshold": 0.05,
+            "reference_mean": -7.625312361738346e-15,
+            "reference_std": 0.9999999999999999,
+            "current_mean": 0.06734248114128567,
+            "current_std": 0.9716359829951922,
+            "mean_shift": 0.06734248114129329
+        },
+        "num__Operational_Hours": {
+            "drift_detected": false,
+            "p_value": 0.06521482578194548,
+            "ks_statistic": 0.09187127323746053,
+            "threshold": 0.05,
+            "reference_mean": -1.1212045361279377e-16,
+            "reference_std": 1.0,
+            "current_mean": 0.12029931268259057,
+            "current_std": 0.9976661436304879,
+            "mean_shift": 0.12029931268259068
+        },
+        "num__Temperature_C": {
+            "drift_detected": true,
+            "p_value": 5.471053754418187e-48,
+            "ks_statistic": 0.5073307611364433,
+            "threshold": 0.05,
+            "reference_mean": -1.1489309055959529e-16,
+            "reference_std": 1.0,
+            "current_mean": 1.42340776488178,
+            "current_std": 1.0346168719656008,
+            "mean_shift": 1.4234077648817802
+        },
+        "num__Vibration_mms": {
+            "drift_detected": true,
+            "p_value": 2.6801744473108877e-61,
+            "ks_statistic": 0.5684461592423711,
+            "threshold": 0.05,
+            "reference_mean": 1.7595340983747131e-16,
+            "reference_std": 1.0,
+            "current_mean": 1.560557212879155,
+            "current_std": 0.9792053149578304,
+            "mean_shift": 1.5605572128791547
+        },
+        "num__Sound_dB": {
+            "drift_detected": true,
+            "p_value": 5.4023448549986766e-27,
+            "ks_statistic": 0.3846089091546825,
+            "threshold": 0.05,
+            "reference_mean": -2.0262056968536004e-16,
+            "reference_std": 1.0,
+            "current_mean": 0.9816137167302782,
+            "current_std": 1.0026434663535255,
+            "mean_shift": 0.9816137167302784
+        },
+        "num__Oil_Level_pct": {
+            "drift_detected": true,
+            "p_value": 4.187096574822723e-23,
+            "ks_statistic": 0.35622413188354957,
+            "threshold": 0.05,
+            "reference_mean": 8.099838271554983e-17,
+            "reference_std": 1.0,
+            "current_mean": -0.9644521146496947,
+            "current_std": 1.0185179604697787,
+            "mean_shift": -0.9644521146496948
+        },
+        "num__Coolant_Level_pct": {
+            "drift_detected": false,
+            "p_value": 0.6728607790157278,
+            "ks_statistic": 0.05043493511048758,
+            "threshold": 0.05,
+            "reference_mean": -3.871722693803282e-16,
+            "reference_std": 0.9999999999999999,
+            "current_mean": -0.03160570029798941,
+            "current_std": 1.0226794975188245,
+            "mean_shift": -0.03160570029798902
+        },
+        "num__Power_Consumption_kW": {
+            "drift_detected": false,
+            "p_value": 0.09949989968293871,
+            "ks_statistic": 0.08597158891616974,
+            "threshold": 0.05,
+            "reference_mean": -2.0984811768151679e-16,
+            "reference_std": 1.0,
+            "current_mean": 0.07005920542951172,
+            "current_std": 1.025558008347368,
+            "mean_shift": 0.07005920542951193
+        },
+        "num__Last_Maintenance_Days_Ago": {
+            "drift_detected": false,
+            "p_value": 0.9325645559189997,
+            "ks_statistic": 0.03747983163802171,
+            "threshold": 0.05,
+            "reference_mean": 9.021973705547396e-17,
+            "reference_std": 0.9999999999999999,
+            "current_mean": 0.023728251226434977,
+            "current_std": 1.005234435370576,
+            "mean_shift": 0.023728251226434887
+        },
+        "num__Maintenance_History_Count": {
+            "drift_detected": false,
+            "p_value": 0.8806437357291004,
+            "ks_statistic": 0.04083304103823221,
+            "threshold": 0.05,
+            "reference_mean": -1.2224525145223752e-16,
+            "reference_std": 1.0,
+            "current_mean": -0.07138657502837951,
+            "current_std": 0.9736514956797927,
+            "mean_shift": -0.07138657502837939
+        },
+        "num__Failure_History_Count": {
+            "drift_detected": false,
+            "p_value": 0.9989185030468011,
+            "ks_statistic": 0.025878639074009113,
+            "threshold": 0.05,
+            "reference_mean": 6.654328672323632e-17,
+            "reference_std": 1.0,
+            "current_mean": -0.039744264328431304,
+            "current_std": 1.0198028639379646,
+            "mean_shift": -0.039744264328431374
+        },
+        "num__Error_Codes_Last_30_Days": {
+            "drift_detected": true,
+            "p_value": 5.966814684453128e-87,
+            "ks_statistic": 0.6644335320940021,
+            "threshold": 0.05,
+            "reference_mean": 1.116531552509733e-16,
+            "reference_std": 1.0,
+            "current_mean": 1.3573382621061922,
+            "current_std": 1.0405699134612405,
+            "mean_shift": 1.357338262106192
+        },
+        "num__AI_Override_Events": {
+            "drift_detected": false,
+            "p_value": 0.33833371875729334,
+            "ks_statistic": 0.06589793055068394,
+            "threshold": 0.05,
+            "reference_mean": 4.685444907853344e-17,
+            "reference_std": 1.0,
+            "current_mean": 0.15092369118549448,
+            "current_std": 1.148830703357654,
+            "mean_shift": 0.15092369118549442
+        }
+    }
+}

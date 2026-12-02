@@ -1,0 +1,35 @@
+experiment_name: Machinery_Failure_Prediction
+random_state: 42
+test_size: 0.20
+cv_folds: 3
+n_trials: 3            # Optuna trials per model
+cv_n_jobs: -1           # parallel CV folds
+
+# Selection works on PR-AUC (the failure class is only ~6% of rows,
+# so accuracy would be misleading).
+selection:
+  max_gap_pct: 10.0            # train PR-AUC minus CV PR-AUC, strictly below this (percentage points)
+  tolerance_pct: 1.0           # models within this many pp of the best CV PR-AUC become finalists
+  gap_penalty_in_search: true  # steer Optuna away from overfit configs
+  gap_penalty_weight: 1.0
+  fallback_if_none_eligible: smallest_gap   # or: error
+  weights:                     # tie-breaking among finalists (must sum to 1)
+    model_size_mb: 0.34
+    training_time_seconds: 0.33
+    prediction_time_ms: 0.33
+
+measurement:
+  training_time_repeats: 1
+  prediction_n_samples: 100
+  prediction_repeats: 3
+
+# Select the operating point using out-of-fold scores from training data only.
+# The held-out test set is never used to select this threshold.
+threshold_tuning:
+  enabled: true
+  target_recall: 0.95       # minimum recall constraint; precision is maximised
+  cv_folds: 3              # should match the stratified CV setup
+
+monitoring:
+  p_value_threshold: 0.05
+  dataset_drift_threshold: 0.3   # share of drifted features that flags dataset drift

@@ -1,0 +1,6 @@
+Predicted_Failure_Within_7_Days,Failure_Score,Prediction_Label
+0,-1.5719604635258833,No failure risk
+0,-5.756934013662747,No failure risk
+0,-2.824793439741481,No failure risk
+1,0.8402564111962101,Failure risk
+0,-1.8504915111028595,No failure risk

@@ -1,0 +1,54 @@
+{
+  "num__Installation_Year": {
+    "mean": 2019.96236,
+    "std": 11.829800134845895
+  },
+  "num__Operational_Hours": {
+    "mean": 50012.424764,
+    "std": 28861.82021629952
+  },
+  "num__Temperature_C": {
+    "mean": 59.99768224000001,
+    "std": 14.986957787916419
+  },
+  "num__Vibration_mms": {
+    "mean": 9.99114028,
+    "std": 4.999524597615409
+  },
+  "num__Sound_dB": {
+    "mean": 75.00347675999998,
+    "std": 9.99078086528475
+  },
+  "num__Oil_Level_pct": {
+    "mean": 69.45656826000004,
+    "std": 18.847425221980867
+  },
+  "num__Coolant_Level_pct": {
+    "mean": 64.11415854,
+    "std": 23.152974460564348
+  },
+  "num__Power_Consumption_kW": {
+    "mean": 149.92216068000002,
+    "std": 79.95585729579956
+  },
+  "num__Last_Maintenance_Days_Ago": {
+    "mean": 182.257866,
+    "std": 105.55243159267363
+  },
+  "num__Maintenance_History_Count": {
+    "mean": 5.003128,
+    "std": 2.2380407091060692
+  },
+  "num__Failure_History_Count": {
+    "mean": 2.000588,
+    "std": 1.4130858623084444
+  },
+  "num__Error_Codes_Last_30_Days": {
+    "mean": 3.00084,
+    "std": 1.7305395963109313
+  },
+  "num__AI_Override_Events": {
+    "mean": 0.602098,
+    "std": 1.2036461267316072
+  }
+}

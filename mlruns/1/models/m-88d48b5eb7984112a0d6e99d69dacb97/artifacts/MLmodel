@@ -1,0 +1,23 @@
+artifact_path: file:///C:/Users/harshitha/OneDrive/Documents/Machinery_Failures__Prediction_Mlops_pipeline/mlruns/1/models/m-88d48b5eb7984112a0d6e99d69dacb97/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.10.11
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.7.2
+    skops_trusted_types: null
+mlflow_version: 3.18.0
+model_id: m-88d48b5eb7984112a0d6e99d69dacb97
+model_size_bytes: 922782
+model_uuid: m-88d48b5eb7984112a0d6e99d69dacb97
+prompts: null
+run_id: 8ab6ba375bf443898bebb8512ee88f0f
+utc_time_created: '2026-11-28 06:22:59.613658'
